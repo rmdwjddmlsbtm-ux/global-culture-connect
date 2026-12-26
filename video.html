@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>관리자 입회 1:1 화상대화실 | 글로벌 인연 · 문화교류 커뮤니티</title>
+<meta name="description" content="운영자가 승인·입회하는 1:1 화상대화실. 방 ID와 관리자 승인 코드로 입장하며, 운영자가 대화 차단·신고를 처리합니다. 비영리 문화교류 커뮤니티 시범 운영.">
+<meta name="theme-color" content="#0f6274">
+<meta name="robots" content="noindex,follow">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="글로벌 인연">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="jj-family-bar">
+  <span class="fbar-label">패밀리 사이트:</span>
+  <a href="https://한국jj인재개발진흥원.com" target="_blank" rel="noopener">한국JJ진흥원</a>
+  <a href="https://dangttuk.kr" target="_blank" rel="noopener">당뚝마을</a>
+  <a href="https://news.w-love.co.kr" target="_blank" rel="noopener">긍정의 뉴스</a>
+  <a href="https://www.대한스포츠문화교육협회.com/" target="_blank" rel="noopener">대한스포츠협회</a>
+  <a href="https://job.dangttuk.kr/" target="_blank" rel="noopener">소상공인일자리</a>
+  <a href="https://jjkorea.re.kr" target="_blank" rel="noopener">케이푸드연구소</a>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">🎥</span>
+      <span class="brand-text">
+        <strong>글로벌 인연</strong>
+        <small data-i18n="vp.brandsub">관리자 입회 화상대화실</small>
+      </span>
+    </a>
+    <nav class="lang-switch" id="langSwitch" aria-label="Language / 언어 선택"></nav>
+    <p class="lang-note" data-i18n="lang.note">핵심 메뉴와 안내 문구를 6개 언어로 제공합니다. 상세 안내·이용약관은 한국어 원문이 기준입니다.</p>
+  </div>
+</header>
+
+<div class="legal-band" role="note">
+  <div class="wrap">
+    <span class="legal-tag" data-i18n="legal.tag">법적 고지</span>
+    <p data-i18n="legal.notice">본 플랫폼은 영리 목적의 결혼중개업·알선업이 아닌 비영리 글로벌 문화·언어 교류 커뮤니티 시범 운영입니다. 가입비·매칭비·성혼 수수료가 일체 없으며, 회원 간 금전 거래·대리 계약을 금지합니다.</p>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+
+  <section class="video-hero">
+    <h1 data-i18n="vp.h1">🎥 관리자 입회 1:1 화상대화실</h1>
+    <p data-i18n="vp.lead">운영자가 승인·입회하는 방에서만 대화가 열립니다. 방 ID를 입력하거나 새로 만들고, 운영자가 알려준 승인 코드를 넣어 입장하세요.</p>
+    <div class="hero-nav">
+      <a class="btn btn-ghost btn-sm" href="./" data-i18n="vp.back">← 홈으로</a>
+      <a class="btn btn-ghost btn-sm" href="./#safety" data-i18n="vp.safety">④ 안전 수칙</a>
+      <a class="btn btn-ghost btn-sm" href="tel:01084315550">📞 010-8431-5550</a>
+    </div>
+  </section>
+
+  <!-- 입장 절차 -->
+  <section class="section">
+    <div class="card">
+      <h3 data-i18n="vp.how.h">입장 절차 (3단계)</h3>
+      <ol class="steps">
+        <li><span class="n">1</span><span data-i18n="vp.how1">운영자(010-8431-5550)에게 화상대화를 요청하면, 운영자가 방 ID와 6자리 승인 코드를 문자로 보내 줍니다.</span></li>
+        <li><span class="n">2</span><span data-i18n="vp.how2">방 ID와 승인 코드를 아래에 입력합니다. 방 ID는 새로 만들 수도 있습니다.</span></li>
+        <li><span class="n">3</span><span data-i18n="vp.how3">운영자가 먼저 방에 들어와 있는 것을 확인한 뒤 [대화실 입장]을 누릅니다.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 입장 양식 + 안내 -->
+  <section class="section">
+    <div class="room-grid">
+      <div class="card">
+        <h3 data-i18n="vp.form.h">대화실 입장</h3>
+
+        <div class="room-field">
+          <label for="vRoom" data-i18n="vp.room">방 ID</label>
+          <input id="vRoom" type="text" inputmode="text" placeholder="GCC-XXXX-XXXX" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button type="button" class="btn btn-light btn-sm" id="vGenBtn" style="align-self:flex-start;margin-top:4px" data-i18n="vp.room.gen">새 방 ID 만들기</button>
+        </div>
+
+        <div class="room-field">
+          <label for="vName" data-i18n="vp.name">화면에 표시할 닉네임</label>
+          <input id="vName" type="text" maxlength="20" autocomplete="off" data-i18n-ph="vp.name.ph" placeholder="예: 구미의 아침" style="text-transform:none;font-weight:600;letter-spacing:0;font-size:15px">
+        </div>
+
+        <div class="room-field">
+          <label for="vCode" data-i18n="vp.code">관리자 승인 코드 (6자리)</label>
+          <input id="vCode" class="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+        </div>
+
+        <div class="inline-row">
+          <button type="button" class="btn btn-primary" id="vEnterBtn" data-i18n="vp.enter">🎥 대화실 입장</button>
+        </div>
+        <p id="vMsg" class="form-msg" role="status" aria-live="polite"></p>
+        <p style="font-size:12.5px;color:#5b6b72;margin:8px 0 0" data-i18n="vp.msg.wait">운영자가 먼저 방에 들어와 있어야 화면이 열립니다. 잠시 기다려 주세요.</p>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="vp.rules.h">관리자 입회 · 신고 · 대화 차단 안내</h3>
+        <ul class="rule-list">
+          <li><span class="ri" aria-hidden="true">🛡️</span><span><b data-i18n="vp.r1t">관리자 입회</b> — <span data-i18n="vp.r1d">운영자가 먼저 입장한 방에서만 대화가 열립니다. 운영자 없이 열린 방은 사용하지 마세요.</span></span></li>
+          <li><span class="ri" aria-hidden="true">🚨</span><span><b data-i18n="vp.r2t">신고</b> — <span data-i18n="vp.r2d">대화 중 불편한 점이 있으면 [🚨 신고] 버튼이나 010-8431-5550으로 알려 주세요.</span></span></li>
+          <li><span class="ri" aria-hidden="true">⏹️</span><span><b data-i18n="vp.r3t">대화 차단</b> — <span data-i18n="vp.r3d">운영자는 언제든 전체 마이크를 끄고, 문제가 있는 참가자를 내보낼 수 있습니다.</span></span></li>
+          <li><span class="ri" aria-hidden="true">📵</span><span><b data-i18n="vp.r4t">녹화 금지</b> — <span data-i18n="vp.r4d">화면 녹화·캡처·유포는 금지입니다. 방 ID와 승인 코드를 다른 사람에게 알려 주지 마세요.</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 화상 화면 -->
+  <section class="stage" id="vStage" aria-live="polite">
+    <div class="stage-bar">
+      <span>🟢 <span data-i18n="vp.stage.room">방</span>: <span class="room-label" id="vStageRoom"></span></span>
+      <span style="display:inline-flex;gap:6px;flex-wrap:wrap">
+        <a class="btn btn-light btn-sm" id="vReportLink" href="#" data-i18n="vp.report">🚨 신고</a>
+        <button type="button" class="btn btn-light btn-sm" id="vLeaveBtn" data-i18n="vp.leave">종료 / 나가기</button>
+      </span>
+    </div>
+    <div id="vFrameHost"></div>
+
+    <!-- 관리자 도구 (운영자 입장 시에만 표시) -->
+    <div class="admin-bar" id="vAdminBar">
+      <h4 data-i18n="vp.admin.title">관리자 도구 — 입회자</h4>
+      <ul class="admin-participants" id="vParticipants"></ul>
+      <p id="vPartEmpty" style="font-size:12.5px;color:#7a4508;margin:4px 0" data-i18n="vp.admin.empty">아직 입장자가 없습니다.</p>
+      <div class="admin-row">
+        <button type="button" class="btn btn-amber btn-sm" id="vMuteBtn" data-i18n="vp.admin.mute">🔇 전체 마이크 음소거 (대화 차단)</button>
+        <select id="vKickSel" aria-label="참가자 선택" style="border:1px solid #cfd8da;border-radius:9px;padding:7px 9px;font-size:13px"></select>
+        <button type="button" class="btn btn-light btn-sm" id="vKickBtn" data-i18n="vp.admin.kick">🚫 선택 참가자 내보내기</button>
+        <button type="button" class="btn btn-light btn-sm" id="vEndBtn" data-i18n="vp.admin.end">⏹ 대화 종료 (모두 내보내기)</button>
+      </div>
+      <p id="vAdminMsg" class="form-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 운영자 전용 -->
+  <section class="section">
+    <details class="op-panel" id="opPanel">
+      <summary data-i18n="vp.op.summary">🛠️ 운영자 전용 (관리자 코드)</summary>
+      <p style="font-size:13.5px;color:#5b3a12;margin:0 0 10px" data-i18n="vp.op.lead">운영자만 사용하는 메뉴입니다. 관리자 코드를 넣으면 새 세션(방 ID + 승인 코드)을 만들고, 대화실에서 마이크 일괄 차단·내보내기를 할 수 있습니다.</p>
+      <div class="inline-row" style="align-items:flex-end">
+        <div class="room-field" style="flex:1 1 220px;margin:0">
+          <label for="opCode" data-i18n="vp.op.code">운영자 코드</label>
+          <input id="opCode" type="password" maxlength="40" autocomplete="off" style="text-transform:none;font-weight:600;letter-spacing:0;font-size:15px">
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="opUnlockBtn" data-i18n="vp.op.unlock">확인</button>
+      </div>
+      <p id="opMsg" class="form-msg" role="status" aria-live="polite"></p>
+
+      <div id="opTools" hidden>
+        <div class="inline-row" style="margin-top:6px">
+          <button type="button" class="btn btn-amber" id="opMakeBtn" data-i18n="vp.op.make">새 대화 세션 만들기</button>
+        </div>
+        <div class="session-box" id="opSession">
+          <div class="kv">
+            <span><span data-i18n="vp.op.roomid">방 ID</span>: <b id="opRoomOut"></b></span>
+            <span><span data-i18n="vp.op.approval">승인 코드</span>: <b id="opCodeOut"></b></span>
+          </div>
+          <label for="opInvite" style="font-size:13px;font-weight:800;color:#33454c" data-i18n="vp.op.invite">초대 문구 (복사해서 문자로 보내세요)</label>
+          <textarea id="opInvite" class="invite-text" rows="8" readonly></textarea>
+          <div class="inline-row" style="margin-top:8px">
+            <button type="button" class="btn btn-light btn-sm" id="opCopyBtn" data-i18n="vp.op.copy">초대 문구 복사</button>
+            <button type="button" class="btn btn-primary btn-sm" id="opEnterBtn" data-i18n="vp.op.enter">이 방으로 운영자 입장</button>
+          </div>
+        </div>
+        <p style="font-size:12.5px;color:#7a4508;margin:10px 0 0" data-i18n="vp.op.note">Jitsi 정책상 방을 처음 여는 운영자는 Google 등 로그인(모더레이터 권한)을 요구받을 수 있습니다. 로그인이 안 되면 아래 Google Meet 링크로 대화하세요.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- Google Meet 대체 입장 -->
+  <section class="section">
+    <details class="op-panel">
+      <summary data-i18n="vp.meet.h">운영자가 보낸 Google Meet 링크로 입장하기</summary>
+      <div class="room-field">
+        <label for="vMeetUrl">Google Meet / Zoom URL</label>
+        <input id="vMeetUrl" type="url" placeholder="https://meet.google.com/abc-defg-hij" style="text-transform:none;font-weight:500;letter-spacing:0;font-size:15px">
+      </div>
+      <div class="inline-row">
+        <button type="button" class="btn btn-primary btn-sm" id="vMeetBtn" data-i18n="vp.meet.btn">🔗 해당 화상회의 열기</button>
+      </div>
+      <p id="vMeetMsg" class="form-msg err"></p>
+    </details>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-legal" data-i18n="legal.notice">본 플랫폼은 영리 목적의 결혼중개업·알선업이 아닌 비영리 글로벌 문화·언어 교류 커뮤니티 시범 운영입니다. 가입비·매칭비·성혼 수수료가 일체 없으며, 회원 간 금전 거래·대리 계약을 금지합니다.</div>
+    <div data-i18n="vp.footer.note">모든 화상대화는 운영자 입회 아래 진행되며, 결제·금전 거래를 요구하지 않습니다.</div>
+    <div data-i18n="footer.info">운영: 한국JJ인재개발진흥원 · 대표 조영덕 · 사업자등록번호 316-94-01771 · 경상북도 구미시 형곡로41길 11</div>
+    <div data-i18n="footer.contact">운영자 문의 010-8431-5550 · jyd36407899@hanmail.net</div>
+    <div class="footer-links">
+      <a href="./" data-i18n="vp.back">← 홈으로</a>
+      <a href="./#safety" data-i18n="nav.safety">④ 안전 수칙·신고</a>
+      <a href="terms.html" data-i18n="nav.terms">이용약관</a>
+    </div>
+    <div class="footer-copy">© 2026 Global Culture Connect · 비영리 시범 운영 (무료) · 문의 010-8431-5550</div>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="video.js"></script>
+<script src="pwa.js" defer></script>
+</body>
+</html>

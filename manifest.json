@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "글로벌 인연 · 문화교류 커뮤니티",
+  "short_name": "글로벌 인연",
+  "description": "언어와 문화를 나누는 비영리 글로벌 문화교류 커뮤니티 (시범 운영). 가입비·수수료 없음, 관리자 입회 1:1 화상대화실, 사실 확인(신뢰 배지) 신청.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0f6274",
+  "background_color": "#fbf7f0",
+  "categories": ["social", "education", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "① 프로필 등록 신청", "short_name": "프로필", "url": "./#profile" },
+    { "name": "③ 관리자 입회 화상대화실", "short_name": "화상대화", "url": "./video.html" },
+    { "name": "④ 안전 수칙·신고 센터", "short_name": "안전·신고", "url": "./#safety" },
+    { "name": "이용약관", "short_name": "약관", "url": "./terms.html" }
+  ]
+}

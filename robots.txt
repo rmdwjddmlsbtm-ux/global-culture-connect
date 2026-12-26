@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /video.html
+
+Sitemap: https://rmdwjddmlsbtm-ux.github.io/global-culture-connect/sitemap.xml
