@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>🔮 육십갑자 궁합보기 (재미 코너) | 글로벌 인연 · 문화교류 커뮤니티</title>
-<meta name="description" content="생년월일로 보는 전통 육십갑자(년주·일주)·오행 궁합 재미 코너. 무료 맛보기(갑자·띠·오행 균형·점수·총평)와 5,000원 카드결제 전체 리포트(성격·대화법·갈등 포인트·행운 팁·6개 언어 공유 카드). 결혼중개·과학적 판단 아님.">
+<meta name="description" content="생년월일로 보는 전통 육십갑자(년주·일주)·오행·십신 궁합 재미 코너. 부부·연인, 동업·비즈니스, 직장 상사·동료, 부모·자녀(가족), 친구·여행, 나×직업 적성 등 6가지 궁합 종류별 맞춤 분석. 무료 맛보기(갑자·띠·오행 균형·점수·총평)와 5,000원 카드결제 전체 리포트(종류별 5개 섹션 심층 풀이·실천 팁·6개 언어 공유 카드). 결혼중개·과학적 판단 아님.">
 <meta name="theme-color" content="#0f6274">
 <meta property="og:type" content="website">
 <meta property="og:title" content="🔮 육십갑자 궁합보기 (재미 코너) | 글로벌 인연">
-<meta property="og:description" content="두 사람의 생년월일로 보는 육십갑자·오행 궁합. 무료 맛보기 + 5,000원 카드결제 전체 리포트.">
+<meta property="og:description" content="두 사람의 생년월일로 보는 육십갑자·오행 궁합 — 부부·동업·직장·가족·친구·나×직업 6가지 종류별 맞춤 분석. 무료 맛보기 + 5,000원 카드결제 전체 리포트.">
 <meta property="og:locale" content="ko_KR">
 <link rel="canonical" href="https://culture.dangttuk.kr/compatibility.html">
 <meta property="og:url" content="https://culture.dangttuk.kr/compatibility.html">
@@ -21,7 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="글로벌 인연">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="styles.css?v=20261227a">
-<link rel="stylesheet" href="compat.css?v=20261227a">
+<link rel="stylesheet" href="compat.css?v=20261227b">
 </head>
 <body>
 
@@ -81,7 +81,22 @@
       <span class="section-num" aria-hidden="true">📝</span>
       <h2 id="formH" data-i18n="cp.form.h">두 사람 정보 입력</h2>
     </div>
-    <p class="section-lead" data-i18n="cp.form.lead">이름과 생년월일만 넣으면 됩니다. 태어난 시간·성별은 선택이며, 입력한 내용은 이 기기 브라우저에만 저장됩니다.</p>
+    <p class="section-lead" id="formLead" data-i18n="cp.form.lead">이름과 생년월일만 넣으면 됩니다. 태어난 시간·성별은 선택이며, 입력한 내용은 이 기기 브라우저에만 저장됩니다.</p>
+
+    <!-- ══ 궁합 종류 선택 (6종) ══ -->
+    <div class="cp-mode-block" id="cpModeBlock">
+      <p class="cp-mode-title" data-i18n="cp.mode.title">궁합 종류 선택</p>
+      <div class="cp-mode-tabs" id="cpModeTabs" role="tablist" aria-label="궁합 종류 선택">
+        <button type="button" class="cp-mode-tab is-active" role="tab" aria-selected="true" data-cp-mode="couple"><span class="cp-mode-emoji" aria-hidden="true">💑</span><span class="cp-mode-label" data-i18n="cp.chip.couple">부부 · 연인 궁합</span></button>
+        <button type="button" class="cp-mode-tab" role="tab" aria-selected="false" data-cp-mode="business"><span class="cp-mode-emoji" aria-hidden="true">💼</span><span class="cp-mode-label" data-i18n="cp.chip.business">동업 · 비즈니스 파트너 궁합</span></button>
+        <button type="button" class="cp-mode-tab" role="tab" aria-selected="false" data-cp-mode="work"><span class="cp-mode-emoji" aria-hidden="true">🏢</span><span class="cp-mode-label" data-i18n="cp.chip.work">직장 상사 · 동료 궁합</span></button>
+        <button type="button" class="cp-mode-tab" role="tab" aria-selected="false" data-cp-mode="family"><span class="cp-mode-emoji" aria-hidden="true">👨‍👩‍👧</span><span class="cp-mode-label" data-i18n="cp.chip.family">부모 · 자녀 (가족) 궁합</span></button>
+        <button type="button" class="cp-mode-tab" role="tab" aria-selected="false" data-cp-mode="friend"><span class="cp-mode-emoji" aria-hidden="true">🤝</span><span class="cp-mode-label" data-i18n="cp.chip.friend">친구 · 우정 · 여행 파트너 궁합</span></button>
+        <button type="button" class="cp-mode-tab cp-mode-tab-career" role="tab" aria-selected="false" data-cp-mode="career"><span class="cp-mode-emoji" aria-hidden="true">🧭</span><span class="cp-mode-label" data-i18n="cp.chip.career">나 × 직업 · 적성 궁합</span></button>
+      </div>
+      <p class="cp-mode-lead" id="cpModeLead" data-i18n="cp.mode.lead.couple">일지(배우자궁)의 합·충과 감정 교류, 생활 리듬, 갈등 해소법, 장기 인연 팁을 봅니다.</p>
+      <p class="cp-mode-hint" data-i18n="cp.mode.hint">같은 생년월일이라도 보는 종류에 따라 점수 가중치와 풀이가 달라집니다.</p>
+    </div>
 
     <div class="note-box cp-autofill" id="cpAutoNote" hidden>
       <span data-i18n="cp.autofill">저장된 프로필·이전 입력에서 불러왔습니다. 필요하면 고쳐서 다시 계산하세요.</span>
@@ -92,7 +107,7 @@
       <div class="room-grid cp-pair-form">
 
         <div class="card cp-person cp-person-a">
-          <h3>👤 <span data-i18n="cp.person.a">첫 번째 사람 (나)</span></h3>
+          <h3>👤 <span id="cpPersonALabel" data-i18n="cp.person.a">첫 번째 사람 (나)</span></h3>
           <div class="field">
             <label for="aName" data-i18n="cp.name">이름 또는 닉네임</label>
             <input id="aName" type="text" maxlength="20" autocomplete="off" data-i18n-ph="cp.name.ph" placeholder="예: 구미의 아침">
@@ -137,7 +152,7 @@
           </div>
         </div>
 
-        <div class="card cp-person cp-person-b">
+        <div class="card cp-person cp-person-b" id="cpPersonB">
           <h3>💫 <span data-i18n="cp.person.b">두 번째 사람 (상대)</span></h3>
           <div class="field">
             <label for="bName" data-i18n="cp.name">이름 또는 닉네임</label>
@@ -199,7 +214,7 @@
       <span class="section-num" aria-hidden="true">✨</span>
       <h2 id="resH" data-i18n="cp.result.h">무료 맛보기 결과</h2>
     </div>
-    <p class="section-lead" data-i18n="cp.result.lead">두 사람의 육십갑자(년주·일주)·띠·오행 균형과 재미 점수입니다.</p>
+    <p class="section-lead" id="cpResultLead" data-i18n="cp.result.lead">두 사람의 육십갑자(년주·일주)·띠·오행 균형과 재미 점수입니다.</p>
     <div id="cpResult"></div>
   </section>
 
@@ -277,11 +292,11 @@
 </script>
 
 <script src="extra-i18n.js"></script>
-<script src="compat-i18n.js"></script>
+<script src="compat-i18n.js?v=20261227b"></script>
 <script src="saju-link-i18n.js"></script>
 <script src="i18n.js"></script>
-<script src="compat-engine.js"></script>
-<script src="compat.js?v=20261227a"></script>
+<script src="compat-engine.js?v=20261227b"></script>
+<script src="compat.js?v=20261227b"></script>
 <script src="saju-link.js?v=20261227a"></script>
 <script src="pwa.js" defer></script>
 </body>

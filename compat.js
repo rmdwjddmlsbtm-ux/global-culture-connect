@@ -57,7 +57,9 @@
   var LANGS = ["ko", "en", "vi", "zh", "ja", "th"];
   var LANG_SHORT = { ko: "KO", en: "EN", vi: "VI", zh: "ZH", ja: "JA", th: "TH" };
 
-  var state = { an: null, paid: false, orderId: "", verifiedMsg: "" };
+  var state = { an: null, paid: false, orderId: "", verifiedMsg: "", mode: "couple" };
+  var MODES = ["couple", "business", "work", "family", "friend", "career"];
+  var TG_KEYS = ["bi", "sik", "jae", "gwan", "in"];
 
   /* ── 유틸 ── */
   function t(key, lang) {
@@ -207,22 +209,42 @@
     };
   }
 
+  /* ── 궁합 종류(모드) 도우미 ── */
+  function modeOf(an) { return (an && an.mode) || "couple"; }
+  function scoreLabel(an) {
+    var m = modeOf(an);
+    return t(m === "couple" ? "cp.score" : "cp.mscore." + m);
+  }
+  function tierText(an, lang) {
+    var m = modeOf(an);
+    return t(m === "couple" ? ("cp.tier." + an.tier) : ("cp.tier." + m + "." + an.tier), lang);
+  }
+  function summaryText(an, lang) {
+    var m = modeOf(an);
+    var na = an.a.name || t("cp.person.a", lang);
+    var nb = an.b ? (an.b.name || t("cp.person.b", lang)) : "";
+    var key = m === "couple" ? ("cp.sum." + an.tier) : ("cp.msum." + m + "." + an.tier);
+    return fmt(t(key, lang), { a: na, b: nb });
+  }
+
   /* ── 계산 · 렌더 ── */
   function computeAndRender(opts) {
     opts = opts || {};
     var msg = $("cpMsg");
+    var mode = state.mode;
     var aIn = readFormPerson("a"), bIn = readFormPerson("b");
-    if (!aIn.birth || !bIn.birth) {
+    if (!aIn.birth || (mode !== "career" && !bIn.birth)) {
       if (!opts.silent) {
         msg.className = "form-msg err";
-        msg.textContent = t("cp.msg.need");
+        msg.textContent = t(mode === "career" && !aIn.birth ? "cp.msg.need.career" : "cp.msg.need");
       }
       return false;
     }
-    var ra = E.computePerson(aIn), rb = E.computePerson(bIn);
+    var ra = E.computePerson(aIn);
+    var rb = (mode === "career") ? null : E.computePerson(bIn);
     var bad = null;
     if (!ra.ok) bad = ra.error;
-    else if (!rb.ok) bad = rb.error;
+    else if (rb && !rb.ok) bad = rb.error;
     if (bad) {
       if (!opts.silent) {
         msg.className = "form-msg err";
@@ -231,9 +253,9 @@
       return false;
     }
     // 기기에 기억 (처음 1회 입력하면 다음부턴 자동 입력)
-    saveMem({ a: aIn, b: bIn });
+    saveMem({ a: aIn, b: bIn, mode: mode });
 
-    state.an = E.analyze(ra.person, rb.person);
+    state.an = (mode === "career") ? E.analyzeCareer(ra.person) : E.analyze(ra.person, rb.person, mode);
     if (!opts.silent) { msg.className = "form-msg ok"; msg.textContent = ""; }
     renderResult(state.an);
     return true;
@@ -303,39 +325,97 @@
     var ring = el("div", "cp-score-ring");
     var ringIn = el("div");
     ringIn.appendChild(el("div", "cp-score-num", String(an.score)));
-    ringIn.appendChild(el("div", "cp-score-unit", t("cp.score")));
+    ringIn.appendChild(el("div", "cp-score-unit", scoreLabel(an)));
     ring.appendChild(ringIn);
     main.appendChild(ring);
 
     var info = el("div", "cp-score-info");
-    info.appendChild(el("p", "cp-score-label", "100" + t("cp.point") + " · " + t("cp.score")));
-    info.appendChild(el("p", "cp-tier", t("cp.tier." + an.tier)));
+    var m = modeOf(an);
+    info.appendChild(el("p", "cp-score-label", "100" + t("cp.point") + " · " + scoreLabel(an) + (m === "couple" ? "" : " · " + t("cp.mode." + m))));
+    info.appendChild(el("p", "cp-tier", tierText(an)));
 
     var kwRow = el("div", "cp-kw-row");
     kwRow.appendChild(el("span", "cp-kw", "🏷️ " + t("cp.keywords")));
     an.keywords.forEach(function (k) { kwRow.appendChild(el("span", "cp-kw", "#" + t("cp.kw." + k))); });
     info.appendChild(kwRow);
 
-    var nameA = an.a.name || t("cp.person.a");
-    var nameB = an.b.name || t("cp.person.b");
-    info.appendChild(el("p", "cp-summary", fmt(t("cp.sum." + an.tier), { a: nameA, b: nameB })));
+    info.appendChild(el("p", "cp-summary", summaryText(an)));
     main.appendChild(info);
     panel.appendChild(main);
 
     var bd = el("div", "cp-breakdown");
-    bd.appendChild(el("p", "cp-breakdown-title", t("cp.breakdown")));
-    var bdRow = el("div", "cp-bd-row");
-    an.items.forEach(function (it) {
-      var sign = it.delta > 0 ? "+" + it.delta : (it.delta < 0 ? "−" + Math.abs(it.delta) : "0");
-      var chip = el("span", "cp-bd " + it.kind);
-      chip.appendChild(el("span", "", t(it.key)));
-      chip.appendChild(el("b", "", sign));
-      bdRow.appendChild(chip);
-    });
-    bd.appendChild(bdRow);
+    if (an.career) {
+      bd.appendChild(el("p", "cp-breakdown-title", t("cp.career.tg.title")));
+      var tgRow = el("div", "cp-bd-row");
+      var pc = an.profile;
+      TG_KEYS.forEach(function (g) {
+        var chip = el("span", "cp-bd mid");
+        chip.appendChild(el("span", "", t("cp.career.tg." + g)));
+        chip.appendChild(el("b", "", " " + pc.tgPct[g] + "%"));
+        tgRow.appendChild(chip);
+      });
+      bd.appendChild(tgRow);
+    } else {
+      bd.appendChild(el("p", "cp-breakdown-title", t("cp.breakdown")));
+      var bdRow = el("div", "cp-bd-row");
+      an.items.forEach(function (it) {
+        var sign = it.delta > 0 ? "+" + it.delta : (it.delta < 0 ? "−" + Math.abs(it.delta) : "0");
+        var chip = el("span", "cp-bd " + it.kind);
+        chip.appendChild(el("span", "", t(it.key)));
+        chip.appendChild(el("b", "", sign));
+        bdRow.appendChild(chip);
+      });
+      bd.appendChild(bdRow);
+    }
     panel.appendChild(bd);
-    panel.appendChild(el("p", "cp-score-note", t("cp.score.note")));
+    panel.appendChild(el("p", "cp-score-note", an.career ? t("cp.score.note.career") : t("cp.score.note")));
     return panel;
+  }
+
+  /* 종류별 핵심 분석 카드 (무료) */
+  function insightCard(an) {
+    var card = el("div", "cp-insight");
+    var head = el("div", "cp-insight-head");
+    head.appendChild(el("h3", "", "🔎 " + t("cp.insight.h")));
+    head.appendChild(el("span", "cp-chip cp-chip-teal", t("cp.mode." + modeOf(an))));
+    card.appendChild(head);
+    var ul = el("ul", "cp-insight-list");
+    (an.insight || []).forEach(function (line) { ul.appendChild(el("li", "", line)); });
+    card.appendChild(ul);
+    card.appendChild(el("p", "cp-insight-note", t("cp.insight.note")));
+    return card;
+  }
+
+  /* 🧭 나 × 직업 · 적성 모드 — 무료 추천 분야 Top 5 카드 */
+  function careerTop5(an) {
+    var card = el("div", "cp-career");
+    card.appendChild(el("h3", "", "🗺️ " + t("cp.career.top5")));
+    card.appendChild(el("p", "cp-career-sub", t("cp.career.top5.sub")));
+    var list = el("ol", "cp-job-list");
+    an.top.forEach(function (job, i) {
+      var li = el("li", "cp-job cp-job-" + (i + 1));
+      li.appendChild(el("span", "cp-job-rank", String(i + 1)));
+      var mainBox = el("div", "cp-job-main");
+      var titleRow = el("div", "cp-job-title-row");
+      titleRow.appendChild(el("span", "cp-job-emoji", job.emoji));
+      titleRow.appendChild(el("strong", "cp-job-name", job.ko));
+      titleRow.appendChild(el("span", "cp-job-score", job.score + "% " + t("cp.career.match")));
+      mainBox.appendChild(titleRow);
+      var bar = el("div", "cp-job-bar");
+      var fill = el("span", "cp-job-fill");
+      fill.style.width = Math.max(0, Math.min(100, job.score)) + "%";
+      bar.appendChild(fill);
+      mainBox.appendChild(bar);
+      mainBox.appendChild(el("p", "cp-job-tag", job.tag));
+      li.appendChild(mainBox);
+      list.appendChild(li);
+    });
+    card.appendChild(list);
+    var pc = an.profile;
+    var meta = el("p", "cp-career-meta");
+    meta.textContent = "🧬 " + t("cp.career.strength") + ": " + t("cp.career.st." + pc.strength) + " (" + pc.strengthPct + "%) · " + t("cp.career.favor") + ": " + t("cp.oh." + pc.favor[0]);
+    card.appendChild(meta);
+    return card;
   }
 
   function isPaymentConfigured() {
@@ -351,11 +431,20 @@
     box.appendChild(el("p", "cp-locked-lead", t("cp.lock.lead")));
 
     var grid = el("div", "cp-lock-grid");
+    var lm = modeOf(an);
     for (var i = 1; i <= 5; i++) {
       var it = el("div", "cp-lock-item");
       it.appendChild(el("span", "cp-lock-tag", "🔒 " + t("cp.pay.price")));
-      it.appendChild(el("h4", "", t("cp.lock." + i + "t")));
-      it.appendChild(el("p", "", t("cp.lock." + i + "d")));
+      var titleKey, descKey;
+      if (lm === "couple") {
+        titleKey = i <= 4 ? ("cp.lock." + i + "t") : "cp.sec.couple.5";
+        descKey = i <= 4 ? ("cp.lock." + i + "d") : "cp.lock.g5";
+      } else {
+        titleKey = "cp.sec." + lm + "." + i;
+        descKey = "cp.lock.g" + i;
+      }
+      it.appendChild(el("h4", "", t(titleKey)));
+      it.appendChild(el("p", "", t(descKey)));
       grid.appendChild(it);
     }
     box.appendChild(grid);
@@ -420,16 +509,22 @@
   }
 
   function shareText(an) {
-    var na = an.a.name || t("cp.person.a"), nb = an.b.name || t("cp.person.b");
-    return [
-      "🔮 " + t("cp.h1"),
-      na + " · " + t("cp.yp") + " " + an.a.year.ganji + "(" + an.a.year.animal + ") · " + t("cp.dp") + " " + an.a.day.ganji,
-      nb + " · " + t("cp.yp") + " " + an.b.year.ganji + "(" + an.b.year.animal + ") · " + t("cp.dp") + " " + an.b.day.ganji,
-      t("cp.score") + " " + an.score + t("cp.point") + " — " + t("cp.tier." + an.tier),
-      t("cp.keywords") + ": " + an.keywords.map(function (k) { return "#" + t("cp.kw." + k); }).join(" "),
-      fmt(t("cp.sum." + an.tier), { a: na, b: nb }),
-      "culture.dangttuk.kr/compatibility.html"
-    ].join("\n");
+    var m = modeOf(an);
+    var na = an.a.name || t("cp.person.a");
+    var lines = ["🔮 " + t("cp.h1"), t("cp.share.mode") + ": " + t("cp.mode." + m)];
+    if (m === "career") {
+      lines.push(na + " · " + t("cp.dp") + " " + an.a.day.ganji + " · " + t("cp.ilgan") + " " + an.a.day.hanja + " (" + E.OH_NAME[an.a.ilganOH] + ")");
+      lines.push(t("cp.career.top5") + ": " + an.top.map(function (j, i) { return (i + 1) + ". " + j.ko + " " + j.score + "%"; }).join(" / "));
+    } else {
+      var nb = an.b.name || t("cp.person.b");
+      lines.push(na + " · " + t("cp.yp") + " " + an.a.year.ganji + "(" + an.a.year.animal + ") · " + t("cp.dp") + " " + an.a.day.ganji);
+      lines.push(nb + " · " + t("cp.yp") + " " + an.b.year.ganji + "(" + an.b.year.animal + ") · " + t("cp.dp") + " " + an.b.day.ganji);
+    }
+    lines.push(scoreLabel(an) + " " + an.score + t("cp.point") + " — " + tierText(an));
+    lines.push(t("cp.keywords") + ": " + an.keywords.map(function (k) { return "#" + t("cp.kw." + k); }).join(" "));
+    lines.push(summaryText(an));
+    lines.push("culture.dangttuk.kr/compatibility.html" + (m === "couple" ? "" : "?mode=" + m));
+    return lines.join("\n");
   }
 
   function copyText(txt, onDone) {
@@ -485,20 +580,21 @@
     var card = el("div", "cp-share-card");
     var top = el("div", "cp-share-top");
     var sc = el("div", "cp-share-score");
-    sc.appendChild(el("span", "", t("cp.score")));
+    sc.appendChild(el("span", "", scoreLabel(an) + " "));
     var b = el("b", "", String(an.score));
     sc.appendChild(b);
     sc.appendChild(el("span", "", t("cp.point")));
     top.appendChild(sc);
-    top.appendChild(el("span", "cp-chip", t("cp.tier." + an.tier)));
+    top.appendChild(el("span", "cp-chip", t("cp.mode." + modeOf(an))));
+    top.appendChild(el("span", "cp-chip", tierText(an)));
     card.appendChild(top);
     card.appendChild(el("p", "cp-share-line", "👤 " + rep.shareCard.aLine));
-    card.appendChild(el("p", "cp-share-line", "💫 " + rep.shareCard.bLine));
+    card.appendChild(el("p", "cp-share-line", (an.career ? "🗺️ " : "💫 ") + rep.shareCard.bLine));
 
     LANGS.forEach(function (code) {
       var row = el("div", "cp-lang-row");
       row.appendChild(el("span", "cp-lang-code", LANG_SHORT[code]));
-      row.appendChild(el("span", "cp-lang-tier", t("cp.tier." + an.tier, code)));
+      row.appendChild(el("span", "cp-lang-tier", tierText(an, code)));
       row.appendChild(el("span", "cp-lang-kw", an.keywords.map(function (k) { return "#" + t("cp.kw." + k, code); }).join(" ")));
       card.appendChild(row);
     });
@@ -516,16 +612,25 @@
 
     var top = el("div", "cp-result-top");
     top.appendChild(el("span", "cp-badge cp-badge-free", "🎁 " + t("cp.free.badge")));
+    top.appendChild(el("span", "cp-badge cp-badge-mode", t("cp.mode." + modeOf(an))));
+    if (an.career) top.appendChild(el("span", "cp-badge cp-badge-lock", t("cp.career.top5")));
     host.appendChild(top);
 
-    var pair = el("div", "cp-pair-cards");
-    pair.appendChild(personCard(an.a, "a", t("cp.person.a")));
-    pair.appendChild(personCard(an.b, "b", t("cp.person.b")));
-    host.appendChild(pair);
+    if (an.career) {
+      host.appendChild(personCard(an.a, "a", t("cp.person.a.career")));
+      host.appendChild(scorePanel(an));
+      host.appendChild(careerTop5(an));
+      host.appendChild(insightCard(an));
+    } else {
+      var pair = el("div", "cp-pair-cards");
+      pair.appendChild(personCard(an.a, "a", t("cp.person.a")));
+      pair.appendChild(personCard(an.b, "b", t("cp.person.b")));
+      host.appendChild(pair);
+      host.appendChild(scorePanel(an));
+      host.appendChild(insightCard(an));
+    }
 
-    host.appendChild(scorePanel(an));
-
-    if (an.a.boundary || an.b.boundary) host.appendChild(el("p", "cp-boundary", "⚠️ " + t("cp.boundary")));
+    if (an.a.boundary || (an.b && an.b.boundary)) host.appendChild(el("p", "cp-boundary", "⚠️ " + t("cp.boundary")));
 
     if (state.paid) host.appendChild(paidBox(an));
     else host.appendChild(lockedBox(an));
@@ -701,6 +806,63 @@
     });
   }
 
+  /* ── 궁합 종류(모드) 전환 ── */
+  function resolveMode() {
+    var q = new URLSearchParams(location.search);
+    var qm = String(q.get("mode") || "").toLowerCase();
+    if (MODES.indexOf(qm) >= 0) return qm;
+    var mem = loadMem();
+    if (mem && MODES.indexOf(mem.mode) >= 0) return mem.mode;
+    return "couple";
+  }
+  function isReadyForMode() {
+    var aOk = !!$("aBirth").value;
+    if (state.mode === "career") return aOk;
+    return aOk && !!$("bBirth").value;
+  }
+  function updateModeChrome() {
+    var mode = state.mode;
+    var tabs = document.querySelectorAll("#cpModeTabs .cp-mode-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-cp-mode") === mode;
+      tabs[i].classList.toggle("is-active", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].setAttribute("tabindex", on ? "0" : "-1");
+    }
+    var bCard = $("cpPersonB");
+    if (bCard) bCard.hidden = (mode === "career");
+    function setI18n(id, key) {
+      var node = $(id);
+      if (!node) return;
+      node.setAttribute("data-i18n", key);
+      node.textContent = t(key);
+    }
+    setI18n("cpModeLead", "cp.mode.lead." + mode);
+    setI18n("formH", mode === "career" ? "cp.form.h.career" : "cp.form.h");
+    setI18n("formLead", mode === "career" ? "cp.form.lead.career" : "cp.form.lead");
+    setI18n("cpPersonALabel", mode === "career" ? "cp.person.a.career" : "cp.person.a");
+    setI18n("cpGo", mode === "career" ? "cp.go.career" : "cp.go");
+    setI18n("cpResultLead", mode === "career" ? "cp.result.lead.career" : "cp.result.lead");
+  }
+  function refreshForMode() {
+    if (!isReadyForMode()) {
+      $("compat-result").hidden = true;
+      $("cpResult").innerHTML = "";
+      state.an = null;
+      return;
+    }
+    computeAndRender({ silent: true });
+  }
+  function setMode(mode, opts) {
+    if (MODES.indexOf(mode) < 0) mode = "couple";
+    opts = opts || {};
+    var changed = state.mode !== mode;
+    state.mode = mode;
+    updateModeChrome();
+    if (opts.skipRefresh) return;
+    if (changed || opts.force) refreshForMode();
+  }
+
   /* ── 초기화 ── */
   function boot() {
     var form = $("compatForm");
@@ -716,6 +878,19 @@
     setFormPerson("a", resolved.a);
     setFormPerson("b", resolved.b);
     if (resolved.touched) $("cpAutoNote").hidden = false;
+
+    // 1-2) 궁합 종류 초기값 (URL ?mode= → 기기 기억 → 부부·연인)
+    setMode(resolveMode(), { skipRefresh: true });
+
+    // 1-3) 궁합 종류 탭 클릭 → 즉시 다시 계산
+    var tabsHost = $("cpModeTabs");
+    if (tabsHost) {
+      tabsHost.addEventListener("click", function (ev) {
+        var btn = ev.target;
+        while (btn && btn !== tabsHost && !(btn.getAttribute && btn.getAttribute("data-cp-mode"))) btn = btn.parentNode;
+        if (btn && btn !== tabsHost && btn.getAttribute) setMode(btn.getAttribute("data-cp-mode"));
+      });
+    }
 
     // 2) 제출
     form.addEventListener("submit", function (ev) {
@@ -766,6 +941,7 @@
 
     // 6) 언어 바뀌면 결과·모달 다시 그리기
     document.addEventListener("gcc:langchange", function () {
+      updateModeChrome();
       if (state.an) {
         state.verifiedMsg = state.paid ? t("cp.ret.ok") : (state.verifiedMsg ? state.verifiedMsg : "");
         renderResult(state.an);
@@ -773,8 +949,8 @@
       if (!$("cpPayModal").hidden) renderPayModal();
     });
 
-    // 7) 두 생년월일이 모두 있으면 열자마자 바로 계산
-    if ($("aBirth").value && $("bBirth").value) {
+    // 7) 입력할 사람 정보가 모두 있으면 열자마자 바로 계산 (직업 모드는 나 한 명만)
+    if (isReadyForMode()) {
       var ok = computeAndRender({ silent: true });
       if (ok && resolved.fromQuery) {
         try { $("compat-result").scrollIntoView({ behavior: "auto", block: "start" }); } catch (e) {}
@@ -789,5 +965,5 @@
   else boot();
 
   /* 테스트·확장용으로 공개 (PAYMENT_CONFIG 는 실제 결제 연결 시 이 파일에서 수정) */
-  window.GCC_COMPAT_UI = { config: PAYMENT_CONFIG, state: state, compute: computeAndRender, render: renderResult, openPay: openPayModal, closePay: closePayModal, handleReturn: handleReturn, verify: verifyPayment, buildUrl: buildPaymentUrl, checkCode: checkManualCode };
+  window.GCC_COMPAT_UI = { config: PAYMENT_CONFIG, state: state, compute: computeAndRender, render: renderResult, openPay: openPayModal, closePay: closePayModal, handleReturn: handleReturn, verify: verifyPayment, buildUrl: buildPaymentUrl, checkCode: checkManualCode, setMode: setMode, modes: MODES };
 })();
