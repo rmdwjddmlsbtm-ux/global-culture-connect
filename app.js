@@ -92,6 +92,17 @@
       "&body=" + encodeURIComponent(profileText(p));
   }
 
+  var MODE_KEYS = {
+    "텍스트로 언어·문화 나누기": "profile.mode1",
+    "관리자 입회 화상대화": "profile.mode2",
+    "문화 소개 글 나누기": "profile.mode3",
+    "위 방식 모두": "profile.mode4"
+  };
+  function modeLabel(v) {
+    var k = MODE_KEYS[v];
+    return k ? t(k) : (v || "");
+  }
+
   /* ── 카드 만들기 (textContent만 사용) ── */
   function buildCard(p, opts) {
     opts = opts || {};
@@ -115,7 +126,7 @@
     if (p.bio) card.appendChild(el("div", "pcard-bio", p.bio));
 
     var modeRow = el("div", "pcard-meta");
-    modeRow.appendChild(el("span", "chip", p.mode || ""));
+    modeRow.appendChild(el("span", "chip", modeLabel(p.mode)));
     card.appendChild(modeRow);
 
     if (opts.mail) {

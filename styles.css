@@ -27,6 +27,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+/* 상단 고정 패밀리 사이트 바(약 30px)에 제목·화상 화면이 가리지 않도록 */
+section[id],.stage,.section[id],div[id]{scroll-margin-top:48px}
 body{
   margin:0;background:var(--cream);color:var(--ink);
   font-family:var(--font);font-size:16px;line-height:1.68;
