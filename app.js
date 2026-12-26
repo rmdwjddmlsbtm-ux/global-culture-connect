@@ -78,6 +78,9 @@
       "■ 관심 문화·언어: " + p.interest,
       "■ 자기소개: " + p.bio,
       "■ 희망 교류 방식: " + p.mode,
+      "■ 생년월일(선택): " + (p.birth ? p.birth + (p.birthCal === "lunar" ? " (음력)" : " (양력)") : "-"),
+      "■ 태어난 시간(선택): " + (p.birthTime !== undefined && p.birthTime !== "" ? String(p.birthTime).padStart(2, "0") + ":00" : "-"),
+      "■ 성별(선택): " + (p.gender ? genderLabel(p.gender) : "-"),
       "■ 사진: 메일에 첨부하지 않았습니다. (제출 방법 안내 요청)",
       "■ 개인정보 동의: 예 (브라우저에만 저장, 메일 발송 시 전달)",
       "■ 안전 수칙 동의: 예",
@@ -100,6 +103,11 @@
   };
   function modeLabel(v) {
     var k = MODE_KEYS[v];
+    return k ? t(k) : (v || "");
+  }
+  var GENDER_KEYS = { f: "cp.gender.f", m: "cp.gender.m", o: "cp.gender.o" };
+  function genderLabel(v) {
+    var k = GENDER_KEYS[v];
     return k ? t(k) : (v || "");
   }
 
@@ -127,6 +135,8 @@
 
     var modeRow = el("div", "pcard-meta");
     modeRow.appendChild(el("span", "chip", modeLabel(p.mode)));
+    if (p.birth) modeRow.appendChild(el("span", "chip", "🎂 " + p.birth + (p.birthCal === "lunar" ? " (음력)" : "")));
+    if (p.gender) modeRow.appendChild(el("span", "chip", genderLabel(p.gender)));
     card.appendChild(modeRow);
 
     if (opts.mail) {
@@ -215,6 +225,23 @@
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var msg = $("pfMsg");
+      var birthEl = $("pfBirth");
+      var birthVal = birthEl ? (birthEl.value || "").trim() : "";
+      if (birthVal && !/^\d{4}-\d{2}-\d{2}$/.test(birthVal)) {
+        msg.className = "form-msg err";
+        msg.textContent = t("profile.birth.bad");
+        return;
+      }
+      if (birthVal) {
+        var by = parseInt(birthVal.slice(0, 4), 10);
+        if (isNaN(by) || by < 1900 || by > 2020) {
+          msg.className = "form-msg err";
+          msg.textContent = t("profile.birth.bad");
+          return;
+        }
+      }
+      var timeEl = $("pfBirthTime");
+      var genderEl = $("pfGender");
       var p = {
         id: "P-" + Date.now(),
         nick: clean($("pfNick").value, 20),
@@ -222,6 +249,10 @@
         interest: clean($("pfInterest").value, 60),
         bio: clean($("pfBio").value, 200),
         mode: $("pfMode").value,
+        birth: birthVal,
+        birthCal: "solar",
+        birthTime: timeEl ? timeEl.value : "",
+        gender: genderEl ? genderEl.value : "",
         verified: false,
         created: new Date().toISOString().slice(0, 10)
       };

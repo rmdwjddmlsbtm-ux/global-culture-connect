@@ -21,6 +21,7 @@
 <meta name="apple-mobile-web-app-title" content="글로벌 인연">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="styles.css?v=20261226b">
+<link rel="stylesheet" href="compat.css?v=20261227a">
 </head>
 <body>
 
@@ -53,6 +54,7 @@
     <a href="#gallery" data-i18n="nav.gallery">🌍 문화 갤러리</a>
     <a href="#destinations" data-i18n="nav.dest">🧭 여행지</a>
     <a href="#local-food" data-i18n="nav.food">🍜 지역 푸드</a>
+    <a href="compatibility.html" class="js-compat-link" data-i18n="nav.compat">🔮 궁합보기</a>
     <a href="#profile" data-i18n="nav.profile">① 프로필 등록</a>
     <a href="#verify" data-i18n="nav.verify">② 사실 확인·배지</a>
     <a href="video.html" data-i18n="nav.video">③ 화상대화실</a>
@@ -84,6 +86,7 @@
         <p class="hero-lead" data-i18n="hero.lead">언어와 문화를 나누는 비영리 교류의 자리입니다. 글로 서로의 일상과 문화를 알리고, 관리자가 입회하는 1:1 화상대화로 직접 이야기를 나눠 보세요.</p>
         <div class="hero-cta">
           <a class="btn btn-amber" href="#profile" data-i18n="hero.cta1">① 프로필 등록 신청</a>
+          <a class="btn btn-amber js-compat-link" href="compatibility.html" data-i18n="cp.corner.cta2">🔮 궁합보기 (재미)</a>
           <a class="btn btn-ghost" href="video.html" data-i18n="hero.cta2">③ 화상대화실 입장</a>
           <a class="btn btn-ghost" href="#safety" data-i18n="hero.cta3">④ 안전 수칙 보기</a>
         </div>
@@ -219,6 +222,38 @@
       <div class="place-grid" id="foodGrid"></div>
     </section>
 
+    <!-- 🔮 재미 코너: 육십갑자 궁합보기 -->
+    <section class="section" id="compat" aria-labelledby="compatH">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">🔮</span>
+        <h2 id="compatH" data-i18n="cp.corner.h2">재미 코너 — 육십갑자 궁합보기</h2>
+      </div>
+      <p class="section-lead" data-i18n="cp.corner.lead">생년월일만 넣으면 두 사람의 육십갑자(년주·일주)와 오행으로 보는 재미 궁합이 무료로 나옵니다. 자세한 풀이는 5,000원 카드결제로 열려요.</p>
+      <div class="card cp-corner">
+        <div class="grid">
+          <div class="tile">
+            <div class="ico" aria-hidden="true">🎁</div>
+            <h4 data-i18n="cp.corner.t1">무료 맛보기</h4>
+            <p data-i18n="cp.corner.d1">년주·일주 60갑자, 띠, 오행 균형, 인연 온도(점수), 한 줄 총평</p>
+          </div>
+          <div class="tile">
+            <div class="ico" aria-hidden="true">💳</div>
+            <h4 data-i18n="cp.corner.t2">전체 리포트 5,000원</h4>
+            <p data-i18n="cp.corner.d2">성격·감정, 대화법, 갈등 포인트, 행운 컬러·음식·데이트 팁</p>
+          </div>
+          <div class="tile">
+            <div class="ico" aria-hidden="true">🌐</div>
+            <h4 data-i18n="cp.corner.t3">6개 언어</h4>
+            <p data-i18n="cp.corner.d3">한국어·영어·베트남어·중국어·일본어·태국어 핵심 키워드와 공유 카드</p>
+          </div>
+        </div>
+        <div class="form-actions" style="margin-top:14px">
+          <a class="btn btn-amber js-compat-link" href="compatibility.html" data-i18n="cp.corner.cta">🔮 궁합보기 바로가기</a>
+          <span class="hint" style="align-self:center;font-size:12.5px;color:#5b6b72" data-i18n="cp.legal">본 궁합보기는 전통 육십갑자·오행 문화를 기반으로 한 재미·문화교류 체험 콘텐츠이며, 결혼중개나 과학적·의학적 판단을 제공하지 않습니다.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- ① 프로필 등록 신청 -->
     <section class="section" id="profile" aria-labelledby="profileH">
       <div class="section-head">
@@ -259,6 +294,36 @@
               <option value="문화 소개 글 나누기" data-i18n="profile.mode3">문화 소개 글 나누기</option>
               <option value="위 방식 모두" data-i18n="profile.mode4">위 방식 모두</option>
             </select>
+          </div>
+
+          <!-- 🔮 궁합보기 재미 코너 자동 입력용 (선택) -->
+          <div class="field-row">
+            <div class="field">
+              <label for="pfBirth" data-i18n="profile.birth">생년월일 (선택)</label>
+              <input id="pfBirth" type="date" min="1900-01-01" max="2020-12-31" autocomplete="off">
+              <span class="hint" data-i18n="profile.birth.hint">🌙 궁합보기 재미 코너에 자동으로 채워집니다. 적지 않거나 비워도 됩니다.</span>
+            </div>
+            <div class="field">
+              <label for="pfBirthTime" data-i18n="profile.time">태어난 시간 (선택)</label>
+              <select id="pfBirthTime">
+                <option value="" data-i18n="cp.time.none">모름 · 선택 안 함</option>
+                <option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option>
+                <option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option>
+                <option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option>
+                <option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option>
+                <option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option>
+                <option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pfGender" data-i18n="profile.gender">성별 (선택)</label>
+              <select id="pfGender">
+                <option value="" data-i18n="cp.gender.none">선택 안 함</option>
+                <option value="f" data-i18n="cp.gender.f">여성</option>
+                <option value="m" data-i18n="cp.gender.m">남성</option>
+                <option value="o" data-i18n="cp.gender.o">기타</option>
+              </select>
+            </div>
           </div>
 
           <div class="note-box">
@@ -456,6 +521,13 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-legal" data-i18n="legal.notice">본 플랫폼은 영리 목적의 결혼중개업·알선업이 아닌 비영리 글로벌 문화·언어 교류 커뮤니티 시범 운영입니다. 가입비·매칭비·성혼 수수료가 일체 없으며, 회원 간 금전 거래·대리 계약을 금지합니다.</div>
+    <!-- 사업자 정보 (PG 입점심사·전자상거래 표시 요건) -->
+    <div class="footer-biz" id="bizInfo">
+      <strong data-i18n="cp.biz.h">사업자 정보</strong>
+      <div>결제·판매: 당뚝마을 · 대표 조영덕 · 사업자등록번호 404-22-00844 · 통신판매업 신고 제 2019-경북구미-0397호</div>
+      <div>경북 구미시 형곡로 240 (형곡동) 1층 · 유선 054-443-6655 · 이메일 jyd36407899@hanmail.net</div>
+      <div>운영: 한국JJ인재개발진흥원 · 대표 조영덕 · 사업자등록번호 316-94-01771 · 경상북도 구미시 형곡로41길 11</div>
+    </div>
     <div><strong>글로벌 인연 · 문화교류 커뮤니티</strong> (Global Culture Connect) — <span data-i18n="footer.sites">패밀리 사이트</span>:
       <span class="footer-links">
         <a href="https://한국jj인재개발진흥원.com" target="_blank" rel="noopener">한국JJ진흥원</a>
@@ -469,13 +541,15 @@
     <div data-i18n="footer.info">운영: 한국JJ인재개발진흥원 · 대표 조영덕 · 사업자등록번호 316-94-01771 · 경상북도 구미시 형곡로41길 11</div>
     <div data-i18n="footer.contact">운영자 문의 010-8431-5550 · jyd36407899@hanmail.net</div>
     <div class="footer-links">
+      <a href="#compat" data-i18n="nav.compat">🔮 궁합보기</a>
+      <a href="compatibility.html#refund" data-i18n="cp.footer.link">환불·청약철회 정책</a>
       <a href="#profile" data-i18n="nav.profile">① 프로필 등록</a>
       <a href="#verify" data-i18n="nav.verify">② 사실 확인·배지</a>
       <a href="video.html" data-i18n="nav.video">③ 화상대화실</a>
       <a href="#safety" data-i18n="nav.safety">④ 안전 수칙·신고</a>
       <a href="terms.html" data-i18n="nav.terms">이용약관</a>
     </div>
-    <div class="footer-copy">© 2026 Global Culture Connect · 비영리 시범 운영 (무료) · 문의 010-8431-5550</div>
+    <div class="footer-copy">© 2026 Global Culture Connect · 비영리 시범 운영 (회원 가입·교류 무료) · 🔮 육십갑자 궁합보기 전체 리포트 5,000원(선택) · 문의 010-8431-5550</div>
   </div>
 </footer>
 
@@ -499,9 +573,11 @@
 </div>
 
 <script src="extra-i18n.js"></script>
+<script src="compat-i18n.js"></script>
 <script src="i18n.js"></script>
-<script src="app.js?v=20261226b"></script>
+<script src="app.js?v=20261227a"></script>
 <script src="showcase.js?v=20261226a"></script>
+<script src="compat-link.js?v=20261227a"></script>
 <script src="pwa.js" defer></script>
 </body>
 </html>
