@@ -1113,6 +1113,18 @@
   DICT.th["common.copied"] = "คัดลอกแล้ว!";
   DICT.th["common.copyfail"] = "คัดลอกไม่สำเร็จ กรุณาเลือกและคัดลอกด้วยตนเอง";
 
+  /* 추가 사전(extra-i18n.js) 병합 — 갤러리·여행지·지역푸드·실시간 통역 도우미 */
+  try {
+    if (window.GCC_EXTRA_DICT) {
+      LANGS.forEach(function (l) {
+        var src = window.GCC_EXTRA_DICT[l.code];
+        if (!src) return;
+        if (!DICT[l.code]) DICT[l.code] = {};
+        Object.keys(src).forEach(function (k) { DICT[l.code][k] = src[k]; });
+      });
+    }
+  } catch (e) {}
+
   var current = "ko";
 
   function has(lang) { return Object.prototype.hasOwnProperty.call(DICT, lang); }

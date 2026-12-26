@@ -20,7 +20,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="글로벌 인연">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="styles.css?v=20261226a">
+<link rel="stylesheet" href="styles.css?v=20261226b">
 </head>
 <body>
 
@@ -50,6 +50,9 @@
     <p class="lang-note" data-i18n="lang.note">핵심 메뉴와 안내 문구를 6개 언어로 제공합니다. 상세 안내·이용약관은 한국어 원문이 기준입니다.</p>
   </div>
   <nav class="wrap main-nav" aria-label="주요 메뉴">
+    <a href="#gallery" data-i18n="nav.gallery">🌍 문화 갤러리</a>
+    <a href="#destinations" data-i18n="nav.dest">🧭 여행지</a>
+    <a href="#local-food" data-i18n="nav.food">🍜 지역 푸드</a>
     <a href="#profile" data-i18n="nav.profile">① 프로필 등록</a>
     <a href="#verify" data-i18n="nav.verify">② 사실 확인·배지</a>
     <a href="video.html" data-i18n="nav.video">③ 화상대화실</a>
@@ -69,21 +72,27 @@
 <main id="main">
   <div class="wrap">
 
-    <!-- 히어로 -->
+    <!-- 히어로: 배경 영상 + 골든아워 오버레이 -->
     <section class="hero" aria-labelledby="heroH1">
-      <p class="hero-eyebrow" data-i18n="hero.eyebrow">비영리 시범 운영 · 가입비·수수료 0원 · 만 19세 이상</p>
-      <h1 id="heroH1"><span data-i18n="hero.h1">글로벌 인연</span><span class="h1-sub" data-i18n="hero.h1sub">문화교류 커뮤니티</span></h1>
-      <p class="hero-lead" data-i18n="hero.lead">언어와 문화를 나누는 비영리 교류의 자리입니다. 글로 서로의 일상과 문화를 알리고, 관리자가 입회하는 1:1 화상대화로 직접 이야기를 나눠 보세요.</p>
-      <div class="hero-cta">
-        <a class="btn btn-amber" href="#profile" data-i18n="hero.cta1">① 프로필 등록 신청</a>
-        <a class="btn btn-ghost" href="video.html" data-i18n="hero.cta2">③ 화상대화실 입장</a>
-        <a class="btn btn-ghost" href="#safety" data-i18n="hero.cta3">④ 안전 수칙 보기</a>
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" tabindex="-1" aria-hidden="true">
+        <source src="assets/hero-culture.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow" data-i18n="hero.eyebrow">비영리 시범 운영 · 가입비·수수료 0원 · 만 19세 이상</p>
+        <h1 id="heroH1"><span data-i18n="hero.h1">글로벌 인연</span><span class="h1-sub" data-i18n="hero.h1sub">문화교류 커뮤니티</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">언어와 문화를 나누는 비영리 교류의 자리입니다. 글로 서로의 일상과 문화를 알리고, 관리자가 입회하는 1:1 화상대화로 직접 이야기를 나눠 보세요.</p>
+        <div class="hero-cta">
+          <a class="btn btn-amber" href="#profile" data-i18n="hero.cta1">① 프로필 등록 신청</a>
+          <a class="btn btn-ghost" href="video.html" data-i18n="hero.cta2">③ 화상대화실 입장</a>
+          <a class="btn btn-ghost" href="#safety" data-i18n="hero.cta3">④ 안전 수칙 보기</a>
+        </div>
+        <ul class="hero-points">
+          <li data-i18n="hero.p1">가입비·수수료 없음</li>
+          <li data-i18n="hero.p2">신분증 원본 수집 안 함</li>
+          <li data-i18n="hero.p3">관리자 입회 화상대화</li>
+        </ul>
       </div>
-      <ul class="hero-points">
-        <li data-i18n="hero.p1">가입비·수수료 없음</li>
-        <li data-i18n="hero.p2">신분증 원본 수집 안 함</li>
-        <li data-i18n="hero.p3">관리자 입회 화상대화</li>
-      </ul>
     </section>
 
     <!-- 하는 일 / 하지 않는 일 -->
@@ -113,6 +122,103 @@
       <p style="font-size:13px;color:#5b6b72;margin:8px 0 0" data-i18n="about.info">운영: 한국JJ인재개발진흥원 (대표 조영덕) · 문의 010-8431-5550 · jyd36407899@hanmail.net · 시범 운영 기간: 2026-12-26 ~ 별도 공지 시까지</p>
     </section>
 
+    <!-- 시각 갤러리: 함께 나누는 세계의 언어와 문화 -->
+    <section class="section" id="gallery" aria-labelledby="galleryH">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">🌍</span>
+        <h2 id="galleryH" data-i18n="gallery.h2">🌍 함께 나누는 세계의 언어와 문화</h2>
+      </div>
+      <p class="section-lead" data-i18n="gallery.lead">차 한 잔, 식탁 한 상, 화상 너머의 인사 — 사진을 누르면 크게 볼 수 있어요.</p>
+      <div class="gallery-grid">
+        <figure class="gallery-card">
+          <button type="button" class="gallery-open" data-modal data-img="assets/gallery-1-hanok-tea.jpg" data-tk="gallery.g1.t" data-dk="gallery.g1.d" data-i18n-aria="gallery.hint" aria-label="누르면 크게 보기">
+            <img src="assets/gallery-1-hanok-tea.jpg" alt="" loading="lazy" width="1200" height="675">
+            <span class="gallery-zoom" aria-hidden="true">🔍</span>
+          </button>
+          <figcaption>
+            <h3 data-i18n="gallery.g1.t">한옥 마당의 전통 차·다과</h3>
+            <p data-i18n="gallery.g1.d">누룽지·전통차와 한과를 나누며 세계의 손님을 맞이하는 한옥 마당</p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <button type="button" class="gallery-open" data-modal data-img="assets/gallery-2-gumi-sunset.jpg" data-tk="gallery.g2.t" data-dk="gallery.g2.d" data-i18n-aria="gallery.hint" aria-label="누르면 크게 보기">
+            <img src="assets/gallery-2-gumi-sunset.jpg" alt="" loading="lazy" width="1200" height="675">
+            <span class="gallery-zoom" aria-hidden="true">🔍</span>
+          </button>
+          <figcaption>
+            <h3 data-i18n="gallery.g2.t">낙동강 노을과 등불</h3>
+            <p data-i18n="gallery.g2.d">낙동강과 금오산의 노을, 세계의 등불이 어우러진 구미의 저녁</p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <button type="button" class="gallery-open" data-modal data-img="assets/gallery-3-world-table.jpg" data-tk="gallery.g3.t" data-dk="gallery.g3.d" data-i18n-aria="gallery.hint" aria-label="누르면 크게 보기">
+            <img src="assets/gallery-3-world-table.jpg" alt="" loading="lazy" width="1152" height="864">
+            <span class="gallery-zoom" aria-hidden="true">🔍</span>
+          </button>
+          <figcaption>
+            <h3 data-i18n="gallery.g3.t">세계의 음식을 나누는 식탁</h3>
+            <p data-i18n="gallery.g3.d">비빔밥·베트남 커피·말차·크루아상까지 — 한 상에 모인 세계의 맛</p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <button type="button" class="gallery-open" data-modal data-img="assets/gallery-4-video-talk.jpg" data-tk="gallery.g4.t" data-dk="gallery.g4.d" data-i18n-aria="gallery.hint" aria-label="누르면 크게 보기">
+            <img src="assets/gallery-4-video-talk.jpg" alt="" loading="lazy" width="1200" height="675">
+            <span class="gallery-zoom" aria-hidden="true">🔍</span>
+          </button>
+          <figcaption>
+            <h3 data-i18n="gallery.g4.t">화상대화실의 1:1 문화 대화</h3>
+            <p data-i18n="gallery.g4.d">노트북 너머로 서로 웃으며 인사하고, 차 한 잔 곁들여 이야기를 나눕니다</p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <button type="button" class="gallery-open" data-modal data-img="assets/gallery-5-world-friendship.jpg" data-tk="gallery.g5.t" data-dk="gallery.g5.d" data-i18n-aria="gallery.hint" aria-label="누르면 크게 보기">
+            <img src="assets/gallery-5-world-friendship.jpg" alt="" loading="lazy" width="1200" height="514">
+            <span class="gallery-zoom" aria-hidden="true">🔍</span>
+          </button>
+          <figcaption>
+            <h3 data-i18n="gallery.g5.t">세계 우정 파노라마</h3>
+            <p data-i18n="gallery.g5.d">한옥·토리이·탑·등불 배·에펠탑을 빛의 강으로 이은 화사한 파노라마</p>
+          </figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <button type="button" class="gallery-open" data-modal data-img="assets/gallery-6-trust-emblem.jpg" data-tk="gallery.g6.t" data-dk="gallery.g6.d" data-i18n-aria="gallery.hint" aria-label="누르면 크게 보기">
+            <img src="assets/gallery-6-trust-emblem.jpg" alt="" loading="lazy" width="1024" height="1024">
+            <span class="gallery-zoom" aria-hidden="true">🔍</span>
+          </button>
+          <figcaption>
+            <h3 data-i18n="gallery.g6.t">신뢰 배지 엠블럼</h3>
+            <p data-i18n="gallery.g6.d">지구본과 방패, 체크 표시로 '사실 확인(신뢰 배지)'의 뜻을 담았습니다</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 🧭 세계 & 한국 여행지 소개 -->
+    <section class="section" id="destinations" aria-labelledby="destH">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">🧭</span>
+        <h2 id="destH" data-i18n="dest.h2">🧭 세계 &amp; 한국 여행지 소개</h2>
+      </div>
+      <p class="section-lead" data-i18n="dest.lead">도시를 고르면 그곳의 문화와 사람들, 인사말이 보여요. 마음이 가는 곳을 눌러 '관심 등록'을 해 보세요 — 프로필의 관심 문화·언어 칸에 자동으로 담깁니다.</p>
+      <div class="filter-tabs" id="destTabs" role="group" data-i18n-aria="dest.filterLabel" aria-label="국가·지역으로 골라 보기"></div>
+      <div class="place-grid" id="destGrid"></div>
+    </section>
+
+    <!-- 🍜 지역별 푸드·전통 먹거리 -->
+    <section class="section" id="local-food" aria-labelledby="foodH">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">🍜</span>
+        <h2 id="foodH" data-i18n="food.h2">🍜 지역별 푸드·전통 먹거리</h2>
+      </div>
+      <p class="section-lead" data-i18n="food.lead">그 지역 사람들이 매일 나눠 먹는 맛을 찾아가 보세요. 마음에 드는 음식도 '관심 등록'으로 프로필과 이어집니다.</p>
+      <div class="food-links">
+        <a class="btn btn-light btn-sm" href="https://dangttuk.kr" target="_blank" rel="noopener" data-i18n="food.link.dangttuk">🛍️ 당뚝마을에서 누룽지·전통차 보기 →</a>
+        <a class="btn btn-light btn-sm" href="https://jjkorea.re.kr" target="_blank" rel="noopener" data-i18n="food.link.kfood">🥗 케이푸드연구소 둘러보기 →</a>
+      </div>
+      <div class="filter-tabs" id="foodTabs" role="group" data-i18n-aria="dest.filterLabel" aria-label="국가·지역으로 골라 보기"></div>
+      <div class="place-grid" id="foodGrid"></div>
+    </section>
+
     <!-- ① 프로필 등록 신청 -->
     <section class="section" id="profile" aria-labelledby="profileH">
       <div class="section-head">
@@ -138,6 +244,7 @@
           <div class="field">
             <label for="pfInterest"><span data-i18n="profile.interest">관심 문화·언어</span><span class="req">*</span></label>
             <input id="pfInterest" type="text" maxlength="60" autocomplete="off" data-i18n-ph="profile.interest.ph" placeholder="예: 한국어 ↔ 베트남어, 한식, 전통주">
+            <span class="hint" id="pfInterestNote" role="status" hidden></span>
           </div>
           <div class="field">
             <label for="pfBio"><span data-i18n="profile.bio">자기소개 (200자 이내)</span><span class="req">*</span></label>
@@ -186,6 +293,11 @@
         <h2 id="verifyH" data-i18n="verify.h2">② 사실 확인(신뢰 배지) 신청 안내</h2>
       </div>
       <p class="section-lead" data-i18n="verify.lead">운영자가 화상으로 본인 확인을 마친 프로필에는 '사실 확인(신뢰 배지)'을 표시해 드립니다. 신분증 원본은 받지 않습니다.</p>
+
+      <figure class="section-banner banner-trust">
+        <img src="assets/gallery-6-trust-emblem.jpg" alt="" loading="lazy" width="1024" height="1024">
+        <figcaption data-i18n="verify.banner">운영자가 화상으로 본인 확인을 마친 프로필에만 붙는 신뢰 배지 — 가입비·수수료 0원, 신분증 원본은 받지 않습니다.</figcaption>
+      </figure>
 
       <div class="card">
         <div class="danger-box" data-i18n="verify.warn">신분증 원본·사본, 여권 사본, 주민등록번호, 계좌번호는 이 페이지에 올리거나 메일로 보내지 마세요. 운영자는 어떤 경우에도 이를 요구하지 않습니다.</div>
@@ -241,6 +353,11 @@
         <h2 id="videoH" data-i18n="video.h2">③ 관리자 입회 1:1 화상대화실</h2>
       </div>
       <p class="section-lead" data-i18n="video.lead">운영자가 승인하고 먼저 입장한 방에서만 1:1 화상대화를 할 수 있습니다. 방 ID를 입력하거나 새로 만들고, 운영자가 알려준 승인 코드를 넣으면 방이 열립니다.</p>
+
+      <figure class="section-banner banner-video">
+        <img src="assets/gallery-4-video-talk.jpg" alt="" loading="lazy" width="1200" height="675">
+        <figcaption data-i18n="video.banner">운영자가 먼저 입장한 방에서만 열리는 1:1 화상대화 — 실시간 통역·번역 자막 도우미가 함께합니다.</figcaption>
+      </figure>
 
       <div class="card">
         <div class="grid">
@@ -362,8 +479,29 @@
   </div>
 </footer>
 
+<!-- 라이트박스 미리보기 모달 (갤러리·여행지·지역푸드 공용) -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-backdrop" data-lb-close></div>
+  <div class="lightbox-card" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <button type="button" class="lightbox-close" id="lbClose" aria-label="닫기" data-i18n-aria="modal.close">✕</button>
+    <div class="lightbox-media"><img id="lbImg" src="" alt=""></div>
+    <div class="lightbox-body">
+      <span class="lb-badge" id="lbBadge"></span>
+      <h3 id="lbTitle"></h3>
+      <p class="lb-desc" id="lbDesc"></p>
+      <p class="lb-greet" id="lbGreet"></p>
+      <div class="lb-extra" id="lbExtra"></div>
+      <div class="lightbox-actions" id="lbActions">
+        <button type="button" class="btn btn-interest" id="lbInterest"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="extra-i18n.js"></script>
 <script src="i18n.js"></script>
-<script src="app.js?v=20261226a"></script>
+<script src="app.js?v=20261226b"></script>
+<script src="showcase.js?v=20261226a"></script>
 <script src="pwa.js" defer></script>
 </body>
 </html>

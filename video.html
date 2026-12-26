@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="글로벌 인연">
-<link rel="stylesheet" href="styles.css?v=20261226a">
+<link rel="stylesheet" href="styles.css?v=20261226b">
 </head>
 <body>
 
@@ -114,6 +114,65 @@
     </div>
   </section>
 
+  <!-- 🌐 실시간 통역·번역 자막 도우미 -->
+  <section class="section" id="translator" aria-labelledby="trH">
+    <div class="card translator-card">
+      <div class="section-head">
+        <span class="section-num" aria-hidden="true">🌐</span>
+        <h2 id="trH" data-i18n="tr.h">🌐 실시간 통역·번역 자막 도우미</h2>
+      </div>
+      <div class="note-box" data-i18n="tr.note">이 도우미는 브라우저 음성 인식과 무료 번역 API로 내가 하는 말을 상대 언어로 바꿔 보여 줍니다. 상대방의 목소리를 자동으로 가로채는 양방향 동시통역(음성 봇)은 무료 정적 사이트 구조에서는 지원되지 않습니다. 상대의 말은 아래 '직접 입력'에 붙여넣어 번역해 보세요.</div>
+
+      <div class="tr-langs">
+        <div class="room-field">
+          <label for="trMe" data-i18n="tr.me">내 언어</label>
+          <select id="trMe"></select>
+        </div>
+        <button type="button" class="btn btn-light" id="trSwap" data-i18n="tr.swap">⇄ 언어 바꾸기</button>
+        <div class="room-field">
+          <label for="trOther" data-i18n="tr.other">상대 언어</label>
+          <select id="trOther"></select>
+        </div>
+      </div>
+
+      <div class="tr-speak-row">
+        <button type="button" class="btn btn-amber" id="trMicBtn" data-i18n="tr.start">🎤 실시간 말하기 시작</button>
+        <span id="trListenState" class="tr-state" role="status" aria-live="polite"></span>
+      </div>
+      <div class="tr-interim" id="trInterim" lang="ko" aria-live="polite"></div>
+
+      <div class="field">
+        <label for="trText" data-i18n="tr.typeLabel">직접 입력해서 번역 (시끄러운 곳·상대 답변 붙여넣기)</label>
+        <textarea id="trText" rows="2" maxlength="500" data-i18n-ph="tr.placeholder" placeholder="여기에 문장을 입력하세요"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="trGo" data-i18n="tr.translate">번역하기</button>
+      </div>
+      <p id="trMsg" class="form-msg" role="status" aria-live="polite"></p>
+
+      <div class="tr-result" id="trResult" hidden>
+        <h4 data-i18n="tr.result">번역 결과</h4>
+        <p class="tr-orig" id="trOrig"></p>
+        <p class="tr-trans" id="trTrans"></p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-light btn-sm" id="trSpeakBtn" data-i18n="tr.speak">🔊 소리 내어 읽기</button>
+          <button type="button" class="btn btn-light btn-sm" id="trCopyBtn" data-i18n="tr.copy">📋 대화창에 복사</button>
+        </div>
+      </div>
+
+      <div class="tr-log-wrap">
+        <div class="tr-log-head">
+          <h4 data-i18n="tr.log">최근 통역 대화 (최대 20줄)</h4>
+          <button type="button" class="btn btn-light btn-sm" id="trClearLog" data-i18n="tr.clear">지우기</button>
+        </div>
+        <ol class="tr-log" id="trLog"></ol>
+        <p class="tr-log-empty" id="trLogEmpty" data-i18n="tr.logEmpty">아직 기록이 없습니다.</p>
+      </div>
+
+      <p class="tr-privacy" data-i18n="tr.privacy">음성은 브라우저에서 인식되며, 번역 문장은 무료 공개 번역 API(MyMemory)로 전송됩니다. 이 페이지는 음성을 서버에 저장하지 않습니다. 개인정보·비밀번호는 말하거나 입력하지 마세요.</p>
+    </div>
+  </section>
+
   <!-- 화상 화면 -->
   <section class="stage" id="vStage" aria-live="polite">
     <div class="stage-bar">
@@ -187,6 +246,7 @@
         <button type="button" class="btn btn-primary btn-sm" id="vMeetBtn" data-i18n="vp.meet.btn">🔗 해당 화상회의 열기</button>
       </div>
       <p id="vMeetMsg" class="form-msg err"></p>
+      <p style="font-size:12.5px;color:#5b6b72;margin:4px 0 0" data-i18n="tr.meet.note">Google Meet·Zoom 자동 번역 자막: 회의 중 [CC/자막] 버튼을 눌러 언어를 지정하면 지원 언어에 한해 실시간 자막을 볼 수 있습니다. (유료 요금제·지원 언어에 따라 다름)</p>
     </details>
   </section>
 
@@ -207,8 +267,10 @@
   </div>
 </footer>
 
+<script src="extra-i18n.js"></script>
 <script src="i18n.js"></script>
 <script src="video.js"></script>
+<script src="translator.js?v=20261226a"></script>
 <script src="pwa.js" defer></script>
 </body>
 </html>
