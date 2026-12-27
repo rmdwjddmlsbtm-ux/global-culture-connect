@@ -261,3 +261,8 @@ a:hover{color:var(--gold)}
   #jj-family-bar,.saju-header,.lang-switch,.share-actions,.lock-overlay,.btn,.site-footer{display:none!important}
   .lock-wrap.is-locked .lock-content{filter:none;opacity:1}
 }
+
+/* ── 카카오톡 채널 추가 (2026-12-27) ── */
+.footer-links a.kakao-foot-link{display:inline-flex;align-items:center;gap:4px;background:#FEE500;color:#191919!important;font-weight:800;padding:4px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.08);text-decoration:none!important}
+.footer-links a.kakao-foot-link:hover{filter:brightness(.95);color:#191919!important;text-decoration:none!important}
+@media print{.kakao-channel-fab{display:none!important}}

@@ -392,3 +392,9 @@ body.lb-open{overflow:hidden}
   .tr-langs{grid-template-columns:1fr;gap:8px}
   .tr-langs .btn{justify-self:start}
 }
+
+/* ── 카카오톡 채널 추가 (2026-12-27) ── */
+body .pwa-install-btn{bottom:calc(70px + env(safe-area-inset-bottom))!important}
+.footer-links a.kakao-foot-link{display:inline-flex;align-items:center;gap:4px;background:#FEE500;color:#191919!important;font-weight:800;padding:4px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.08);text-decoration:none!important}
+.footer-links a.kakao-foot-link:hover{filter:brightness(.95);color:#191919!important;text-decoration:none!important}
+@media print{.kakao-channel-fab{display:none!important}}
