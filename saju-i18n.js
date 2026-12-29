@@ -91,7 +91,7 @@
       'pay.close': '닫기',
       'share.imgTitle': '2027 정미년 신년운세 · 사주팔자',
       'share.error': '이미지를 만들 수 없습니다.',
-      'footer.biz': '사업자정보: 긍정의 뉴스 · 사업자등록번호 513-17-76440 · 대표 조영덕 · 경북 구미시 야은로 742-1 · 유선 054-443-6655 · 이메일 rmdwjddmlsbtm@gmail.com · 통신판매업신고 제2018-경북구미-0349호',
+      'footer.biz': '사업자정보: 긍정의 뉴스 · 사업자등록번호 513-17-76440 · 대표 조영덕 · 경북 구미시 형곡로41길 11 · 유선 054-443-6655 · 이메일 rmdwjddmlsbtm@gmail.com · 통신판매업신고 제2018-경북구미-0349호',
       'footer.refund': '환불 안내: 디지털 콘텐츠는 열람 전 7일 이내 전액 환불, 열람 후에는 환불할 수 없습니다.',
       'footer.sites': '패밀리 사이트'
     },
@@ -172,7 +172,7 @@
       'pay.close': 'Close',
       'share.imgTitle': '2027 New Year Fortune · Saju',
       'share.error': 'Could not create the image.',
-      'footer.biz': 'Business info: 긍정의 뉴스 · 513-17-76440 · CEO Jo Yeong-deok · 742-1 Yaeun-ro, Gumi-si, Gyeongsangbuk-do, Korea · Tel 054-443-6655 · Email rmdwjddmlsbtm@gmail.com · Mail-order 2018-Gyeongbuk Gumi-0349',
+      'footer.biz': 'Business info: 긍정의 뉴스 · 513-17-76440 · CEO Jo Yeong-deok · 11, Hyeonggok-ro 41-gil, Gumi-si, Gyeongsangbuk-do, Korea · Tel 054-443-6655 · Email rmdwjddmlsbtm@gmail.com · Mail-order 2018-Gyeongbuk Gumi-0349',
       'footer.refund': 'Refund: digital content is fully refundable within 7 days before viewing; non-refundable after viewing.',
       'footer.sites': 'Family sites'
     },
@@ -253,7 +253,7 @@
       'pay.close': 'Đóng',
       'share.imgTitle': 'Tử vi Tết 2027 · Tứ trụ',
       'share.error': 'Không thể tạo ảnh.',
-      'footer.biz': 'Thông tin doanh nghiệp: 긍정의 뉴스 · 513-17-76440 · Giám đốc Jo Yeong-deok · 742-1 Yaeun-ro, Gumi-si, Gyeongbuk · 054-443-6655 · rmdwjddmlsbtm@gmail.com · Đăng ký bán hàng 2018-Gyeongbuk Gumi-0349',
+      'footer.biz': 'Thông tin doanh nghiệp: 긍정의 뉴스 · 513-17-76440 · Giám đốc Jo Yeong-deok · 11, Hyeonggok-ro 41-gil, Gumi-si, Gyeongbuk · 054-443-6655 · rmdwjddmlsbtm@gmail.com · Đăng ký bán hàng 2018-Gyeongbuk Gumi-0349',
       'footer.refund': 'Hoàn tiền: nội dung số được hoàn 100% trong 7 ngày trước khi xem; không hoàn sau khi đã xem.',
       'footer.sites': 'Trang liên kết'
     },
@@ -334,7 +334,7 @@
       'pay.close': '关闭',
       'share.imgTitle': '2027 丁未年新年运势 · 四柱八字',
       'share.error': '无法生成图片。',
-      'footer.biz': '商户信息：긍정의 뉴스 · 513-17-76440 · 代表 赵永德 · 庆尚北道龟尾市 Yaeun-ro 742-1 · 054-443-6655 · rmdwjddmlsbtm@gmail.com · 通信销售业 2018-Gyeongbuk Gumi-0349',
+      'footer.biz': '商户信息：긍정의 뉴스 · 513-17-76440 · 代表 赵永德 · 庆尚北道龟尾市 Hyeonggok-ro 41-gil 11 · 054-443-6655 · rmdwjddmlsbtm@gmail.com · 通信销售业 2018-Gyeongbuk Gumi-0349',
       'footer.refund': '退款说明：数字内容浏览前7日内全额退款，浏览后不可退款。',
       'footer.sites': '关联网站'
     },
@@ -415,7 +415,7 @@
       'pay.close': '閉じる',
       'share.imgTitle': '2027 丁未年 新年運勢・四柱推命',
       'share.error': '画像を作成できません。',
-      'footer.biz': '事業者情報：긍정의 뉴스 · 513-17-76440 · 代表 チョ・ヨンドク · 慶尚北道亀尾市 ヤウンロ742-1 · 054-443-6655 · rmdwjddmlsbtm@gmail.com · 通信販売業 2018-Gyeongbuk Gumi-0349',
+      'footer.biz': '事業者情報：긍정의 뉴스 · 513-17-76440 · 代表 チョ・ヨンドク · 慶尚北道亀尾市 ヒョンゴクロ41ギル11 · 054-443-6655 · rmdwjddmlsbtm@gmail.com · 通信販売業 2018-Gyeongbuk Gumi-0349',
       'footer.refund': '返金案内：デジタルコンテンツは閲覧前7日以内は全額返金、閲覧後は返金不可。',
       'footer.sites': '関連サイト'
     },
@@ -496,7 +496,7 @@
       'pay.close': 'ปิด',
       'share.imgTitle': 'ดวงปีใหม่ 2027 · ซาจู',
       'share.error': 'ไม่สามารถสร้างรูปภาพได้',
-      'footer.biz': 'ข้อมูลธุรกิจ: 긍정의 뉴스 · 513-17-76440 · CEO Jo Yeong-deok · 742-1 Yaeun-ro, Gumi-si, Gyeongbuk · 054-443-6655 · rmdwjddmlsbtm@gmail.com · ทะเบียนขายส่ง 2018-Gyeongbuk Gumi-0349',
+      'footer.biz': 'ข้อมูลธุรกิจ: 긍정의 뉴스 · 513-17-76440 · CEO Jo Yeong-deok · 11, Hyeonggok-ro 41-gil, Gumi-si, Gyeongbuk · 054-443-6655 · rmdwjddmlsbtm@gmail.com · ทะเบียนขายส่ง 2018-Gyeongbuk Gumi-0349',
       'footer.refund': 'นโยบายคืนเงิน: เนื้อหาดิจิทัลคืนเงินเต็มจำนวนภายใน 7 วันก่อนเปิดดู หลังเปิดดูแล้วไม่คืนเงิน',
       'footer.sites': 'เว็บในเครือ'
     }
