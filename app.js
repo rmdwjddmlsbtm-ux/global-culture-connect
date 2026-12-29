@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var ADMIN_EMAIL = "jyd36407899@hanmail.net";
+  var ADMIN_EMAIL = "rmdwjddmlsbtm@gmail.com";
   var STORE_KEY = "gcc_profiles_v1";
   var MAX_CARDS = 10;
 
@@ -305,7 +305,7 @@
         "■ 메모: " + (memo || "-"),
         "",
         "※ 신분증·여권 사본·주민등록번호·계좌번호는 이 메일에 넣지 않았습니다.",
-        "※ 화상 확인 일정을 답변으로 안내해 주세요. (운영자 010-8431-5550)"
+        "※ 화상 확인 일정을 답변으로 안내해 주세요. (운영자 054-443-6655)"
       ].join("\r\n");
       var url = "mailto:" + ADMIN_EMAIL +
         "?subject=" + encodeURIComponent("[글로벌 인연] 사실 확인 신청 - " + nick) +

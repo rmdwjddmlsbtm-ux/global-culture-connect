@@ -2,7 +2,7 @@
  *  - URL 쿼리(a_name, a_birth, a_time, a_gender …) · 이 기기 기억(gcc_compat_people_v1) · 사이트 프로필(gcc_profiles_v1)에서 자동 입력
  *  - 두 생년월일이 모두 있으면 열자마자 무료 맛보기 자동 계산
  *  - 무료: 년주·일주·월주·시주, 띠, 일간, 오행 균형, 점수, 한 줄 총평, 키워드
- *  - 유료(5,000원): 잠금 영역 → PAYMENT_CONFIG 의 결제링크로 이동 → 결제 검증(verifyUrl) 확인 후 전체 리포트 표시
+ *  - 유료(5,000원): 잠금 영역 → 무통장 입금 안내(카드결제는 오픈 준비 중) → 운영자 확인 코드(manualCodesSha256)로 전체 리포트 표시
  *  ⚠ 가짜 결제 성공 처리 없음. 카드번호를 이 페이지에서 받지 않음. 결제 검증 없이는 절대 잠금을 해제하지 않음.
  */
 (function () {
@@ -13,14 +13,14 @@
 
   /* ═══════════════════════════════════════════════════════════════
      PAYMENT_CONFIG — 결제 설정 (여기만 바꾸면 결제 방식이 바뀝니다)
-     · 현재(1단계): 당뚝마을 KICC 카드결제 비노출 링크 — 「글로벌 인연 · 육십갑자 궁합 상세 리포트」 5,000원(과세, 환불규정 포함)
-         https://dangttuk.kr/surl/O/94
-       (한국JJ 홈페이지는 면세 교육 전용이고 KG이니시스가 사주·운세 결제를 허용하지 않아 제외)
-     · 2단계(신규 PG 승인 후): 토스페이먼츠·포트원 결제링크 URL로 paymentLinkUrl 한 줄만 교체하고
+     · 사업자: 긍정의 뉴스(513-17-76440) — 2026-12-29 명의 통일
+     · 현재(1단계): 카드결제 오픈 준비 중(페이앱 심사 진행 중) · 결제 링크 없음(paymentLinkUrl 빈 값)
+       → 우선 이용: 무료 맛보기 / 무통장 입금 NH농협 351-0443-7851-53 (예금주: 조영덕) 5,000원
+       → 입금자명을 운영자(054-443-6655 · rmdwjddmlsbtm@gmail.com)에게 알리면 운영자가 입금을 확인해
+         '확인 코드'(manualCodesSha256 에 해시로 저장)를 알려 주고, 구매자가 이 페이지에 코드를 넣으면 전체 리포트가 열립니다.
+       ※ 코드는 입금 확인 뒤 운영자만 알려 주는 값입니다(가짜 결제 성공 처리 아님 · 소스에는 해시만 있음).
+     · 2단계(카드결제 승인 후): PG 결제링크 URL을 paymentLinkUrl 한 줄에 넣고
          appendOrderParams 를 true 로 바꾸면 됩니다.
-     · 결제 확인(현재): 결제 후 주문번호를 운영자(010-8431-5550)에게 보내면, 운영자가 당뚝마을 주문을 확인해
-       '확인 코드'(manualCodesSha256 에 해시로 저장)를 알려 주고, 구매자가 이 페이지에 코드를 넣으면 전체 리포트가 열립니다.
-       ※ 코드는 결제 확인 뒤 운영자만 알려 주는 값입니다(가짜 결제 성공 처리 아님 · 소스에는 해시만 있음).
      · 자동 확인(2단계): verifyUrl 에 서버리스(Cloudflare Worker / Vercel Function 등) 엔드포인트를 넣으면
        GET {verifyUrl}?orderId=...&amount=5000 → {"ok":true} 응답으로 자동으로 잠금이 풀립니다.
        결제 페이지가 returnUrl 로 돌려보낼 때 ?paid=1&order=<주문번호> 를 붙이면 이 페이지가 검증합니다.
@@ -29,9 +29,10 @@
     productName: "글로벌 인연 · 육십갑자 궁합 상세 리포트",
     priceKRW: 5000,
     currency: "KRW",
-    provider: "dangttuk-kicc",          // 당뚝마을 KICC 카드결제 (비노출 링크) → 추후 "toss-payments" | "portone"
-    paymentLinkUrl: "https://dangttuk.kr/surl/O/94",
-    appendOrderParams: false,           // 단축링크(surl)는 주문 파라미터를 붙이지 않고 그대로 엽니다. PG 결제링크로 바꿀 때 true 검토
+    provider: "",                       // 미연결(카드결제 오픈 준비 중 · 페이앱 심사 진행 중) → 승인 후 "payapp" | "toss-payments" | "portone"
+    paymentLinkUrl: "",                 // 카드결제 승인 후 결제링크 URL을 여기에 (빈 값이면 결제 버튼은 무통장 입금 안내만 표시)
+    bankAccount: { bank: "NH농협", number: "351-0443-7851-53", holder: "조영덕" },
+    appendOrderParams: false,           // PG 결제링크로 바꿀 때 true 검토
     successReturnUrl: "",               // 비우면 현재 페이지(https://culture.dangttuk.kr/compatibility.html)로 복귀
     failReturnUrl: "",
     verifyUrl: "",                      // ← 자동 결제 검증 엔드포인트 (GET ?orderId=...&amount=5000 → {"ok":true})
@@ -48,8 +49,8 @@
     "1f594f1e6b497537c59fb02de4e99f048ed96b67a27c90736819360c1ef8107e", // TT-Q365-E3PJ
     ],
     orderIdPrefix: "GCC-CP-",
-    supportPhone: "010-8431-5550",
-    supportEmail: "jyd36407899@hanmail.net"
+    supportPhone: "054-443-6655",
+    supportEmail: "rmdwjddmlsbtm@gmail.com"
   };
 
   var MEM_KEY = "gcc_compat_people_v1";     // 궁합 입력 기억 (이 기기만)
@@ -650,7 +651,7 @@
   }
   function buildPaymentUrl(orderId) {
     var base = PAYMENT_CONFIG.paymentLinkUrl;
-    if (PAYMENT_CONFIG.appendOrderParams === false) return base; // 당뚝마을 단축링크: 주소 그대로
+    if (PAYMENT_CONFIG.appendOrderParams === false) return base; // 단순 결제링크: 주소 그대로
     var ret = PAYMENT_CONFIG.successReturnUrl || (location.origin + location.pathname);
     var fail = PAYMENT_CONFIG.failReturnUrl || ret;
     try {

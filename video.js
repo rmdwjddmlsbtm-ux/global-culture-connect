@@ -12,7 +12,7 @@
   var SECRET = "GCC-TRIAL-2026-7f3a9c2e5b1d";
   var OPERATOR_HASH = "38596d6e4793a28a58d5db8e27db1e77e26d711bdd346d1c9350ee02ddac0f43";
   var OP_FLAG = "gcc_op_unlocked";
-  var EMAIL = "jyd36407899@hanmail.net";
+  var EMAIL = "rmdwjddmlsbtm@gmail.com";
   var CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
   var api = null;
@@ -367,7 +367,7 @@
       "1) 위 주소를 열고 방 ID와 승인 코드를 입력하세요.",
       "2) 운영자가 먼저 입장한 뒤에 화상 화면이 열립니다.",
       "3) 대화는 운영자 입회 아래 진행되며 금전 요구·녹화·캡처는 금지입니다.",
-      "문의: 010-8431-5550"
+      "문의: 054-443-6655"
     ].join("\n");
   }
 

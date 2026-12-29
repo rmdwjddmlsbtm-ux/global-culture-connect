@@ -16,15 +16,18 @@
    * compatibility.html 과 같은 방식: 외부 결제 페이지 URL을 paymentLinkUrl 에 붙이면
    * 곧바로 그 페이지로 연결됩니다. 결제 승인 확인(서버 검증)이 붙기 전까지는
    * 어떤 경우에도 자동으로 잠금을 풀지 않습니다(가짜 결제 성공 처리 금지).
-   *   · 우선: 한국JJ 카드결제 상품(KG이니시스 MID MOI1265556) 또는 당뚝마을(dangttuk.kr) 상품 URL
-   *   · 추후: 포트원 신규 PG 승인 시 paymentLinkUrl 한 줄만 교체
+   *   · 사업자: 긍정의 뉴스(513-17-76440) — 2026-12-29 명의 통일
+   *   · 현재: 카드결제 오픈 준비 중(페이앱 심사 진행 중) · 결제 링크 없음
+   *          → 우선 이용: 무료 맛보기 / 무통장 입금 NH농협 351-0443-7851-53 (예금주: 조영덕) 5,000원
+   *   · 추후: PG 승인 후 paymentLinkUrl 한 줄만 교체
    */
   var PAYMENT_CONFIG = {
     productName: '글로벌 인연 · 2027 정미년 신년운세·사주팔자 상세 리포트',
     priceKRW: 5000,
     currency: 'KRW',
-    provider: 'dangttuk',               // 'dangttuk'(당뚝마을 KICC 카드결제) | 'toss-payments' | 'portone' | ''
-    paymentLinkUrl: 'https://dangttuk.kr/surl/O/95', // ← 실제 결제 페이지 (5,000원 · 과세 · 환불규정 포함)
+    provider: '',                       // 미연결(카드결제 오픈 준비 중 · 페이앱 심사 진행 중) → 승인 후 'payapp' | 'toss-payments' | 'portone'
+    paymentLinkUrl: '',                 // ← 카드결제 승인 후 결제 페이지 URL (빈 값이면 무통장 입금 안내 모달만 표시)
+    bankAccount: { bank: 'NH농협', number: '351-0443-7851-53', holder: '조영덕' },
     successReturnUrl: '',               // 비우면 현재 페이지(https://culture.dangttuk.kr/saju.html)로 복귀
     failReturnUrl: '',
     verifyUrl: '',                      // ← 결제 검증 엔드포인트(추후): GET ?orderId=...&amount=5000 → {ok:true}
@@ -33,8 +36,8 @@
     orderParam: 'order_id',
     verified: false,                    // 서버 결제 검증 연동 완료 시에만 true
     verify: null,                       // function(orderId) → Promise<boolean>
-    supportPhone: '010-8431-5550',
-    supportEmail: 'jyd36407899@hanmail.net'
+    supportPhone: '054-443-6655',
+    supportEmail: 'rmdwjddmlsbtm@gmail.com'
   };
   window.SAJU_PAYMENT_CONFIG = PAYMENT_CONFIG;
 
